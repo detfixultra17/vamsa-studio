@@ -292,6 +292,20 @@ a {
   padding-bottom: 70px;
 }
 
+.video-section {
+  padding-bottom: 38px;
+}
+
+.intro-video {
+  display: block;
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  border: 1px solid var(--soft-border);
+  border-radius: 6px;
+  background: #000;
+  object-fit: cover;
+}
+
 .hero::before {
   position: absolute;
   z-index: -1;
