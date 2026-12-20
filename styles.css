@@ -172,10 +172,10 @@ a {
 
 .brand-logo {
   width: 54px;
-  height: 44px;
+  height: 54px;
   display: block;
   flex: 0 0 auto;
-  object-fit: cover;
+  object-fit: contain;
   object-position: center;
 }
 
@@ -1524,7 +1524,7 @@ h2 {
 
 .footer-brand .brand-logo {
   width: 44px;
-  height: 36px;
+  height: 44px;
 }
 
 .footer-brand .brand-name {
