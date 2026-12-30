@@ -37,7 +37,7 @@
         "logo": "https://vamsastudio.site/favicon-512.png?v=12"
       }
     </script>
-    <link rel="stylesheet" href="styles.css?v=12">
+    <link rel="stylesheet" href="styles.css?v=13">
   </head>
   <body>
     <video class="ambient-background" autoplay loop muted playsinline aria-hidden="true" tabindex="-1">
@@ -2614,6 +2614,12 @@
         document.querySelectorAll("[data-i18n]").forEach((element) => {
           const key = element.dataset.i18n;
           element.textContent = dictionary[key] ?? translations.en[key] ?? "";
+        });
+
+        document.querySelectorAll(".website-packages .package-button span:first-child, .social-packages .package-button span:first-child").forEach((element) => {
+          const key = element.closest(".package-card-custom") ? "talkToUs" : "requestQuote";
+          element.dataset.i18n = key;
+          element.textContent = dictionary[key] ?? translations.en[key] ?? element.textContent;
         });
 
         const packageTextMap = {
