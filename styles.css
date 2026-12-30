@@ -2195,14 +2195,35 @@ h2 {
   line-height: 1.35;
 }
 
+.collaboration-card-creator {
+  display: flex;
+  min-height: 260px;
+  flex-direction: column;
+  align-items: center;
+  justify-content: flex-start;
+  text-align: center;
+}
+
 .collaboration-card-creator img {
+  width: 180px;
+  height: 180px;
   aspect-ratio: 1 / 1;
+  margin: 24px auto 0;
+  border: 1px solid var(--soft-border);
+  border-radius: 50%;
   object-fit: cover;
   object-position: center;
 }
 
+.collaboration-card-creator h3 {
+  width: 100%;
+  margin-top: auto;
+}
+
 .collaboration-card-site img {
   aspect-ratio: 16 / 10;
+  object-fit: cover;
+  object-position: center;
 }
 
 .team-section {
