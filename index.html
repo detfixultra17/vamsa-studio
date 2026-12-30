@@ -37,7 +37,7 @@
         "logo": "https://vamsastudio.site/favicon-512.png?v=12"
       }
     </script>
-    <link rel="stylesheet" href="styles.css?v=11">
+    <link rel="stylesheet" href="styles.css?v=12">
   </head>
   <body>
     <video class="ambient-background" autoplay loop muted playsinline aria-hidden="true" tabindex="-1">
@@ -2590,6 +2590,11 @@
 
       const languageSelect = document.querySelector(".language-switch select");
       const themeToggle = document.querySelector(".theme-toggle");
+      let vamsaLanguageGeneration = 0;
+
+      document.querySelectorAll(".website-packages li, .website-packages .package-includes, .social-packages li, .social-packages p, .media-offer li, .media-offer-detail p").forEach((element) => {
+        if (!element.dataset.originalText) element.dataset.originalText = element.textContent.trim();
+      });
       const updateThemeToggle = () => {
         const dictionary = translations[document.documentElement.lang];
         const isDark = document.documentElement.dataset.theme !== "light";
@@ -2601,6 +2606,7 @@
       };
 
       const setLanguage = (language) => {
+        const languageGeneration = ++vamsaLanguageGeneration;
         const selectedLanguage = translations[language] ? language : "sr";
         const dictionary = translations[selectedLanguage];
         document.documentElement.lang = selectedLanguage;
@@ -2680,7 +2686,9 @@
             if (sourceIndex >= 0) return;
             const cacheKey = `${targetLanguage}:${original}`;
             if (window.vamsaPackageTranslationCache.has(cacheKey)) {
-              element.textContent = window.vamsaPackageTranslationCache.get(cacheKey);
+              if (languageGeneration === vamsaLanguageGeneration && document.documentElement.lang === selectedLanguage) {
+                element.textContent = window.vamsaPackageTranslationCache.get(cacheKey);
+              }
               return;
             }
             try {
@@ -2691,7 +2699,9 @@
               const translated = data[0]?.map((part) => part[0]).join("");
               if (translated) {
                 window.vamsaPackageTranslationCache.set(cacheKey, translated);
-                element.textContent = translated;
+                if (languageGeneration === vamsaLanguageGeneration && document.documentElement.lang === selectedLanguage) {
+                  element.textContent = translated;
+                }
               }
             } catch (error) {
               // Keep the Serbian text if translation is unavailable.
