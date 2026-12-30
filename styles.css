@@ -2345,6 +2345,10 @@ h2 {
     text-align: left;
   }
 
+  .package-heading h2 {
+    font-size: 40px;
+  }
+
   .package-grid {
     grid-template-columns: 1fr;
     gap: 16px;
