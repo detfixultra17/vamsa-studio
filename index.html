@@ -362,6 +362,71 @@
         <p class="social-packages-outcome">Naš cilj je da kroz kvalitetan sadržaj i profesionalno vođenje društvenih mreža unapredimo vaše prisustvo na internetu, povećamo prepoznatljivost poslovanja i privučemo nove klijente.</p>
       </section>
 
+      <section class="media-offer section-wrap section-space" id="multimedia-production">
+        <div class="package-heading">
+          <h2>MULTIMEDIJALNA PRODUKCIJA</h2>
+        </div>
+        <div class="media-offer-grid">
+          <article class="package-card media-offer-card">
+            <div class="package-card-heading">
+              <p class="package-name">REKLAMNA PRODUKCIJA</p>
+              <p class="package-price"><strong>Cena po dogovoru</strong></p>
+            </div>
+            <div class="media-offer-detail"><p>Kreiranje profesionalnih reklama i promotivnih filmova.</p></div>
+            <button class="media-offer-toggle" type="button"><span>Saznaj više</span><span aria-hidden="true">+</span></button>
+          </article>
+          <article class="package-card media-offer-card">
+            <div class="package-card-heading">
+              <p class="package-name">360° SNIMANJE</p>
+              <p class="package-price"><strong>Cena po dogovoru</strong></p>
+            </div>
+            <div class="media-offer-detail"><p>Panoramsko snimanje prostora i izrada interaktivnih virtuelnih tura.</p></div>
+            <button class="media-offer-toggle" type="button"><span>Saznaj više</span><span aria-hidden="true">+</span></button>
+          </article>
+          <article class="package-card media-offer-card">
+            <div class="package-card-heading">
+              <p class="package-name">VR PRODUKCIJA</p>
+              <p class="package-price"><strong>Cena po dogovoru</strong></p>
+            </div>
+            <div class="media-offer-detail"><p>Kreiranje video sadržaja namenjenog iskustvu virtuelne stvarnosti.</p></div>
+            <button class="media-offer-toggle" type="button"><span>Saznaj više</span><span aria-hidden="true">+</span></button>
+          </article>
+          <article class="package-card media-offer-card">
+            <div class="package-card-heading">
+              <p class="package-name">SNIMANJE DRONOM</p>
+              <p class="package-price"><strong>Cena po dogovoru</strong></p>
+            </div>
+            <div class="media-offer-detail"><p>Atraktivni kadrovi iz vazduha.</p></div>
+            <button class="media-offer-toggle" type="button"><span>Saznaj više</span><span aria-hidden="true">+</span></button>
+          </article>
+          <article class="package-card media-offer-card">
+            <div class="package-card-heading">
+              <p class="package-name">SNIMANJE AKCIONIM KAMERAMA</p>
+              <p class="package-price"><strong>Cena po dogovoru</strong></p>
+            </div>
+            <div class="media-offer-detail"><p>Dinamični kadrovi, sportske aktivnosti i snimanje iz prvog lica.</p></div>
+            <button class="media-offer-toggle" type="button"><span>Saznaj više</span><span aria-hidden="true">+</span></button>
+          </article>
+          <article class="package-card media-offer-card">
+            <div class="package-card-heading">
+              <p class="package-name">VIDEO MONTAŽA I POSTPRODUKCIJA</p>
+              <p class="package-price"><strong>Cena po dogovoru</strong></p>
+            </div>
+            <div class="media-offer-detail"><p>Profesionalno uređivanje snimaka, korekcija boja, obrada zvuka, vizuelni efekti i titlovi.</p></div>
+            <button class="media-offer-toggle" type="button"><span>Saznaj više</span><span aria-hidden="true">+</span></button>
+          </article>
+          <article class="package-card media-offer-card media-offer-wide">
+            <div class="package-card-heading">
+              <p class="package-name">OPTIMIZACIJA SADRŽAJ</p>
+              <p class="package-price"><strong>Cena po dogovoru</strong></p>
+            </div>
+            <div class="media-offer-detail"><p>Prilagođavanje video materijala za web sajtove, društvene mreže i reklamne kampanje.</p></div>
+            <button class="media-offer-toggle" type="button"><span>Saznaj više</span><span aria-hidden="true">+</span></button>
+          </article>
+        </div>
+        <p class="media-offer-tagline">Vaša priča, snimljena iz svake perspektive.</p>
+      </section>
+
       <section class="partnership-section section-wrap section-space" id="partnership">
         <h2 class="partnership-title" data-i18n="partnershipTitle">Growth Partnership Model</h2>
         <div class="revenue-process">
@@ -1939,26 +2004,30 @@
       };
 
       document.querySelectorAll(".media-offer-card").forEach((card) => {
+        card.setAttribute("tabindex", "0");
+        card.setAttribute("aria-expanded", "false");
         const toggle = card.querySelector(".media-offer-toggle");
-        const openCard = () => {
-          const willOpen = !card.classList.contains("is-open");
-          document.querySelectorAll(".media-offer-card.is-open").forEach((openCardElement) => {
-            openCardElement.classList.remove("is-open");
-            openCardElement.setAttribute("aria-expanded", "false");
-            openCardElement.querySelector(".media-offer-toggle span:first-child").textContent = "Saznaj više";
-          });
-          if (willOpen) {
-            card.classList.add("is-open");
-            card.setAttribute("aria-expanded", "true");
-            toggle.querySelector("span:first-child").textContent = "Zatvori";
-          }
+
+        const setOpen = (open) => {
+          card.classList.toggle("is-open", open);
+          card.setAttribute("aria-expanded", open ? "true" : "false");
+          if (toggle) toggle.querySelector("span:first-child").textContent = open ? "Zatvori" : "Saznaj više";
         };
 
-        card.addEventListener("click", openCard);
+        card.addEventListener("click", () => {
+          const willOpen = !card.classList.contains("is-open");
+          document.querySelectorAll(".media-offer-card.is-open").forEach((openCard) => {
+            openCard.classList.remove("is-open");
+            openCard.setAttribute("aria-expanded", "false");
+            openCard.querySelector(".media-offer-toggle span:first-child").textContent = "Saznaj više";
+          });
+          setOpen(willOpen);
+        });
+
         card.addEventListener("keydown", (event) => {
           if (event.key === "Enter" || event.key === " ") {
             event.preventDefault();
-            openCard();
+            card.click();
           }
         });
       });
