@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="en">
+<html lang="sr">
   <head>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -19,7 +19,7 @@
     <link rel="icon" href="/favicon.ico?v=12" sizes="32x32">
     <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png?v=12">
     <meta property="og:type" content="website">
-    <meta property="og:locale" content="en_US">
+    <meta property="og:locale" content="sr_RS">
     <meta property="og:site_name" content="VAMSA Studio">
     <meta property="og:title" content="VAMSA Studio | From Idea to Launch">
     <meta property="og:description" content="VAMSA Studio helps creators and businesses turn their expertise into digital products that sell.">
@@ -58,7 +58,7 @@
           <span class="sr-only" data-i18n="languageSelector">Language</span>
           <select aria-label="Choose language" data-i18n-aria-label="languageSelector">
             <option value="en">English</option>
-            <option value="sr">Srpski</option>
+            <option value="sr" selected>Srpski</option>
             <option value="es">Español</option>
             <option value="zh">中文</option>
             <option value="ja">日本語</option>
@@ -1698,7 +1698,7 @@
       };
 
       const setLanguage = (language) => {
-        const selectedLanguage = translations[language] ? language : "en";
+        const selectedLanguage = translations[language] ? language : "sr";
         const dictionary = translations[selectedLanguage];
         document.documentElement.lang = selectedLanguage;
 
@@ -1779,7 +1779,7 @@
       });
       document.documentElement.dataset.theme = savedTheme === "light" ? "light" : "dark";
       document.querySelector('meta[name="theme-color"]').content = document.documentElement.dataset.theme === "dark" ? "#0a0907" : "#f5eee1";
-      setLanguage(savedLanguage);
+      setLanguage(savedLanguage || "sr");
 
       const analyticsConsentBanner = document.querySelector("#analytics-consent");
       const analyticsSettingsButton = document.querySelector("#analytics-settings");
