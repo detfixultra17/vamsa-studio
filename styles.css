@@ -2363,6 +2363,19 @@ h2 {
     min-height: 0;
   }
 
+  .media-offer {
+    grid-template-columns: 1fr;
+    gap: 34px;
+  }
+
+  .media-offer-heading {
+    position: static;
+  }
+
+  .media-offer-tagline {
+    grid-column: 1;
+  }
+
   .ownership-section {
     padding-top: 20px;
   }
