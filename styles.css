@@ -541,7 +541,7 @@ h2 {
 
 .service-grid {
   display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
+  grid-template-columns: repeat(2, minmax(0, 1fr));
   gap: 42px;
 }
 
@@ -863,6 +863,37 @@ h2 {
   bottom: 19%;
   width: 12px;
   height: 12px;
+}
+
+.service-visual-media,
+.service-visual-social {
+  display: grid;
+  place-items: center;
+  background:
+    radial-gradient(ellipse at 50% 100%, rgb(214 182 111 / 16%), transparent 60%),
+    linear-gradient(135deg, #dfd5c3, #b9aa91);
+}
+
+.service-visual-media svg,
+.service-visual-social svg {
+  width: 112px;
+  height: 112px;
+  stroke: #27231c;
+  stroke-width: 1.5;
+  filter: drop-shadow(0 10px 12px rgb(34 26 15 / 16%));
+}
+
+.service-visual-media svg rect,
+.service-visual-media svg circle,
+.service-visual-social svg rect,
+.service-visual-social svg circle {
+  fill: rgb(250 247 239 / 88%);
+}
+
+.service-visual-media svg path,
+.service-visual-social svg path {
+  stroke-linecap: round;
+  stroke-linejoin: round;
 }
 
 .service-card h3 {
@@ -1562,6 +1593,10 @@ h2 {
 .ownership-card[data-scroll-reveal]:nth-child(3),
 .team-card[data-scroll-reveal]:nth-child(3) {
   transition-delay: 180ms;
+}
+
+.service-card[data-scroll-reveal]:nth-child(4) {
+  transition-delay: 270ms;
 }
 
 .process-step[data-scroll-reveal]:nth-child(4),
