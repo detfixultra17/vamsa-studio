@@ -1691,6 +1691,179 @@ h2 {
   line-height: 1.35;
 }
 
+.digital-models {
+  border-top: 1px solid var(--line);
+}
+
+.digital-model-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  align-items: stretch;
+  gap: 24px;
+}
+
+.digital-model-card {
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  padding: 34px;
+  border: 1px solid var(--line);
+  border-radius: 7px;
+  background: var(--surface);
+}
+
+.digital-model-owner {
+  border-color: var(--accent);
+  background:
+    linear-gradient(145deg, rgb(214 182 111 / 8%), transparent 58%),
+    var(--surface);
+}
+
+.digital-model-heading {
+  padding-bottom: 22px;
+  border-bottom: 1px solid var(--line);
+}
+
+.digital-model-kicker {
+  margin: 0 0 12px;
+  color: var(--accent-strong);
+  font-size: 11px;
+  font-weight: 800;
+}
+
+.digital-model-heading h3 {
+  margin: 0 0 8px;
+  font-size: clamp(28px, 3vw, 42px);
+  line-height: 1.08;
+}
+
+.digital-model-heading > p:last-child {
+  margin: 0;
+  color: var(--secondary-text);
+  font-size: 16px;
+}
+
+.digital-model-lead {
+  margin: 24px 0 10px;
+  color: var(--accent-strong);
+  font-size: 20px;
+  font-weight: 700;
+  line-height: 1.4;
+}
+
+.digital-model-intro {
+  margin: 0 0 24px;
+  color: var(--secondary-text);
+  font-size: 15px;
+  line-height: 1.75;
+}
+
+.digital-model-steps {
+  border-top: 1px solid var(--line);
+}
+
+.digital-model-steps article {
+  display: grid;
+  grid-template-columns: 38px minmax(0, 1fr);
+  gap: 12px;
+  padding: 16px 0;
+  border-bottom: 1px solid var(--line);
+}
+
+.digital-model-steps article > span {
+  color: var(--accent-strong);
+  font-size: 12px;
+  font-weight: 800;
+}
+
+.digital-model-steps h4,
+.digital-model-included h4 {
+  margin: 0 0 6px;
+  font-size: 15px;
+}
+
+.digital-model-steps p {
+  margin: 0;
+  color: var(--secondary-text);
+  font-size: 13px;
+  line-height: 1.55;
+}
+
+.digital-model-included {
+  margin-top: 24px;
+}
+
+.digital-model-included ul,
+.digital-model-benefits {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.digital-model-included li,
+.digital-model-benefits li {
+  position: relative;
+  margin-bottom: 9px;
+  padding-left: 16px;
+  color: var(--secondary-text);
+  font-size: 13px;
+  line-height: 1.55;
+}
+
+.digital-model-included li::before,
+.digital-model-benefits li::before {
+  position: absolute;
+  left: 0;
+  color: var(--accent-strong);
+  content: "•";
+}
+
+.digital-model-benefits li {
+  display: grid;
+  grid-template-columns: minmax(170px, 0.42fr) minmax(0, 0.58fr);
+  gap: 12px;
+  margin: 0;
+  padding: 16px 0 16px 16px;
+  border-bottom: 1px solid var(--line);
+}
+
+.digital-model-benefits strong {
+  color: var(--ink);
+}
+
+.digital-model-benefits span {
+  color: var(--secondary-text);
+}
+
+.digital-model-note,
+.digital-model-terms {
+  color: var(--secondary-text);
+  font-size: 13px;
+  line-height: 1.6;
+}
+
+.digital-model-note {
+  margin: 22px 0 8px;
+  color: var(--accent-strong);
+  font-weight: 700;
+}
+
+.digital-model-terms {
+  margin: 0 0 22px;
+}
+
+.digital-model-owner-tagline {
+  margin: 26px 0;
+  color: var(--accent-strong);
+  font-size: clamp(20px, 2.2vw, 28px);
+  font-weight: 700;
+  line-height: 1.35;
+}
+
+.digital-model-card .package-button {
+  margin-top: auto;
+}
+
 .ownership-section {
   padding-top: 40px;
 }
@@ -2410,6 +2583,20 @@ h2 {
 }
 
 @media (max-width: 640px) {
+  .digital-model-grid {
+    grid-template-columns: 1fr;
+    gap: 16px;
+  }
+
+  .digital-model-card {
+    padding: 24px;
+  }
+
+  .digital-model-benefits li {
+    grid-template-columns: 1fr;
+    gap: 4px;
+  }
+
   .section-wrap,
   .site-header,
   .site-footer {
