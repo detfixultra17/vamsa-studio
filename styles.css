@@ -2393,8 +2393,17 @@ h2 {
     min-height: 0;
   }
 
-  .media-offer .package-grid {
+  .media-offer-grid,
+  .media-offer-wide-copy {
     grid-template-columns: 1fr;
+  }
+
+  .media-offer-wide {
+    grid-column: auto;
+  }
+
+  .media-offer-grid .package-card > p {
+    min-height: 0;
   }
 
   .media-offer-tagline {
