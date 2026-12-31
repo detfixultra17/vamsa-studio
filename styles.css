@@ -1531,7 +1531,16 @@ h2 {
   text-align: center;
 }
 
+.media-offer-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  align-items: stretch;
+  gap: 16px;
+}
+
 .media-offer-card {
+  min-height: 210px;
+  padding: 20px;
   background: transparent;
   cursor: pointer;
   transition: border-color 180ms ease, background 180ms ease;
@@ -1594,18 +1603,19 @@ h2 {
 }
 
 .media-offer-grid .package-card-heading {
-  min-height: 104px;
+  min-height: 76px;
+  padding-bottom: 12px;
 }
 
 .media-offer-grid .package-name {
-  margin-bottom: 14px;
-  font-size: clamp(18px, 1.7vw, 24px);
+  margin-bottom: 10px;
+  font-size: clamp(15px, 1.35vw, 18px);
   line-height: 1.15;
 }
 
 .media-offer-grid .package-price strong {
   color: var(--ink);
-  font-size: 16px;
+  font-size: 14px;
   font-weight: 700;
 }
 
@@ -2297,28 +2307,29 @@ h2 {
 .contact-section {
   position: relative;
   overflow: hidden;
-  width: min(1320px, calc(100% - 64px));
-  display: grid;
-  grid-template-columns: minmax(0, 0.8fr) minmax(0, 1fr);
-  align-items: center;
-  column-gap: 48px;
-  margin: 80px auto;
-  padding: 75px 80px 78px;
+  width: 100%;
+  max-width: none;
+  display: block;
+  margin: 80px 0;
+  padding: 75px max(32px, calc((100vw - 1192px) / 2)) 78px;
   background: var(--contact-bg);
   color: var(--contact-ink);
 }
 
-.contact-section > .eyebrow,
-.contact-section > h2,
-.contact-section > .contact-copy {
-  grid-column: 1;
+.contact-title {
+  position: relative;
+  z-index: 1;
+  margin: 0 0 24px;
+  color: var(--contact-ink);
+  font-size: clamp(38px, 5vw, 64px);
+  font-weight: 700;
+  line-height: 1.08;
 }
 
 .contact-form {
   position: relative;
   z-index: 1;
-  grid-column: 2;
-  grid-row: 1 / span 3;
+  width: 100%;
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
   gap: 16px;
@@ -2486,6 +2497,13 @@ h2 {
   transform: translateY(0);
 }
 
+.media-offer-card[data-scroll-reveal]:nth-child(2) { transition-delay: 70ms; }
+.media-offer-card[data-scroll-reveal]:nth-child(3) { transition-delay: 140ms; }
+.media-offer-card[data-scroll-reveal]:nth-child(4) { transition-delay: 210ms; }
+.media-offer-card[data-scroll-reveal]:nth-child(5) { transition-delay: 280ms; }
+.media-offer-card[data-scroll-reveal]:nth-child(6) { transition-delay: 350ms; }
+.media-offer-card[data-scroll-reveal]:nth-child(7) { transition-delay: 420ms; }
+
 .service-card[data-scroll-reveal]:nth-child(2),
 .process-step[data-scroll-reveal]:nth-child(2),
 .ownership-card[data-scroll-reveal]:nth-child(2),
@@ -2607,6 +2625,22 @@ h2 {
   color: var(--button-ink);
 }
 
+.contact-section {
+  width: 100vw !important;
+  max-width: none !important;
+  margin-left: calc(50% - 50vw) !important;
+  margin-right: calc(50% - 50vw) !important;
+  display: block !important;
+  padding-inline: max(24px, calc((100vw - 1192px) / 2)) !important;
+}
+
+.contact-form {
+  width: 100% !important;
+  max-width: none !important;
+  grid-column: 1 / -1 !important;
+  grid-row: auto !important;
+}
+
 .analytics-consent-button:focus-visible,
 .analytics-settings:focus-visible {
   outline: 2px solid var(--accent-strong);
@@ -2680,8 +2714,8 @@ h2 {
   }
 
   .contact-section {
-    column-gap: 28px;
-    padding: 60px 40px;
+    width: 100%;
+    padding: 60px 22px;
   }
 
   .contact-form {
@@ -2868,7 +2902,10 @@ h2 {
     min-height: 0;
   }
 
-  .media-offer-grid,
+  .media-offer-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
   .media-offer-wide-copy {
     grid-template-columns: 1fr;
   }
@@ -2983,9 +3020,9 @@ h2 {
   .contact-section {
     grid-template-columns: 1fr;
     row-gap: 0;
-    width: calc(100% - 24px);
-    margin: 35px auto;
-    padding: 56px 25px 58px;
+    width: 100%;
+    margin: 35px 0;
+    padding: 56px 18px 58px;
   }
 
   .contact-form {
