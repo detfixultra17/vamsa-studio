@@ -37,7 +37,7 @@
         "logo": "https://vamsastudio.site/favicon-512.png?v=12"
       }
     </script>
-    <link rel="stylesheet" href="styles.css?v=23">
+    <link rel="stylesheet" href="styles.css?v=24">
   </head>
   <body>
     <video class="ambient-background" autoplay loop muted playsinline aria-hidden="true" tabindex="-1">
@@ -3005,7 +3005,7 @@
               observer.unobserve(entry.target);
             }
           });
-        }, { threshold: 0.12 });
+        }, { threshold: 0.08, rootMargin: "0px 0px -6% 0px" });
 
         revealTargets.forEach((element) => {
           element.setAttribute("data-scroll-reveal", "");

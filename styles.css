@@ -2488,13 +2488,20 @@ h2 {
 
 [data-scroll-reveal] {
   opacity: 0;
-  transform: translateY(22px);
-  transition: opacity 600ms ease, transform 600ms ease;
+  filter: blur(3px);
+  transform: translate3d(0, 28px, 0) scale(0.985);
+  transform-origin: center bottom;
+  transition:
+    opacity 680ms cubic-bezier(0.22, 1, 0.36, 1),
+    transform 760ms cubic-bezier(0.22, 1, 0.36, 1),
+    filter 620ms cubic-bezier(0.22, 1, 0.36, 1);
+  will-change: opacity, transform, filter;
 }
 
 [data-scroll-reveal].is-visible {
   opacity: 1;
-  transform: translateY(0);
+  filter: blur(0);
+  transform: translate3d(0, 0, 0) scale(1);
 }
 
 .media-offer-card[data-scroll-reveal]:nth-child(2) { transition-delay: 70ms; }
@@ -2504,20 +2511,30 @@ h2 {
 .media-offer-card[data-scroll-reveal]:nth-child(6) { transition-delay: 350ms; }
 .media-offer-card[data-scroll-reveal]:nth-child(7) { transition-delay: 420ms; }
 
+.package-card[data-scroll-reveal]:nth-child(2),
+.digital-model-card[data-scroll-reveal]:nth-child(2),
+.collaboration-card[data-scroll-reveal]:nth-child(2),
+.team-card[data-scroll-reveal]:nth-child(2),
 .service-card[data-scroll-reveal]:nth-child(2),
 .process-step[data-scroll-reveal]:nth-child(2),
-.ownership-card[data-scroll-reveal]:nth-child(2),
-.team-card[data-scroll-reveal]:nth-child(2) {
+.ownership-card[data-scroll-reveal]:nth-child(2) {
   transition-delay: 90ms;
 }
 
+.package-card[data-scroll-reveal]:nth-child(3),
+.digital-model-card[data-scroll-reveal]:nth-child(3),
+.collaboration-card[data-scroll-reveal]:nth-child(3),
+.team-card[data-scroll-reveal]:nth-child(3),
 .service-card[data-scroll-reveal]:nth-child(3),
 .process-step[data-scroll-reveal]:nth-child(3),
-.ownership-card[data-scroll-reveal]:nth-child(3),
-.team-card[data-scroll-reveal]:nth-child(3) {
+.ownership-card[data-scroll-reveal]:nth-child(3) {
   transition-delay: 180ms;
 }
 
+.package-card[data-scroll-reveal]:nth-child(4),
+.digital-model-card[data-scroll-reveal]:nth-child(4),
+.collaboration-card[data-scroll-reveal]:nth-child(4),
+.team-card[data-scroll-reveal]:nth-child(4),
 .service-card[data-scroll-reveal]:nth-child(4) {
   transition-delay: 270ms;
 }
