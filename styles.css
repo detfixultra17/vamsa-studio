@@ -2210,9 +2210,10 @@ h2 {
   aspect-ratio: 1 / 1;
   margin: 24px auto 0;
   border: 1px solid var(--soft-border);
-  border-radius: 50%;
-  object-fit: cover;
+  border-radius: 7px;
+  object-fit: contain;
   object-position: center;
+  background: #fff;
   image-rendering: auto;
 }
 
